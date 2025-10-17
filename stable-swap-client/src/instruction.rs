@@ -2,14 +2,13 @@
 
 #![allow(clippy::too_many_arguments)]
 
+use solana_instruction::{AccountMeta, Instruction};
+use solana_program_error::ProgramError;
+use solana_program_pack::Pack;
+use solana_pubkey::Pubkey;
+
 use crate::error::SwapError;
 use crate::fees::Fees;
-use solana_program::{
-    instruction::{AccountMeta, Instruction},
-    program_error::ProgramError,
-    program_pack::Pack,
-    pubkey::Pubkey,
-};
 use std::mem::size_of;
 
 /// Initialize instruction data

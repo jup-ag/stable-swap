@@ -10,10 +10,13 @@ edition = "2021"
 keywords = ["solana", "saber", "math"]
 
 [dependencies]
-borsh = "0.9"
+borsh = "0.10"
 num-traits = "0.2"
+solana-clock = "2.2"
+solana-program-error = "2.2"
+solana-sysvar = "2.3"
 stable-swap-client = { path = "../stable-swap-client", version = "^1" }
-uint = { version = "0.9", default-features = false }
+uint = { version = "0.10", default-features = false }
 
 [dev-dependencies]
 proptest = "1.0.0"

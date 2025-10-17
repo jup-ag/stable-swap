@@ -3,11 +3,11 @@
 #![allow(clippy::ptr_offset_with_cast)]
 #![allow(clippy::manual_range_contains)]
 #![allow(clippy::integer_arithmetic)]
+#![allow(missing_docs)]
 
 use borsh::{BorshDeserialize, BorshSerialize};
 use stable_swap_client::error::SwapError;
-use std::borrow::BorrowMut;
-use std::io::{Error, ErrorKind, Write};
+use std::io::{Error, ErrorKind, Read, Write};
 use std::mem::size_of;
 use uint::construct_uint;
 
@@ -26,6 +26,12 @@ macro_rules! impl_borsh_serialize_for_bn {
 macro_rules! impl_borsh_deserialize_for_bn {
     ($type: ident) => {
         impl BorshDeserialize for $type {
+            #[inline]
+            fn deserialize_reader<R: Read>(reader: &mut R) -> std::io::Result<Self> {
+                let mut bytes = [0u8; core::mem::size_of::<$type>()];
+                reader.read_exact(&mut bytes)?;
+                Ok($type::from_le_bytes(bytes))
+            }
             #[inline]
             fn deserialize(buf: &mut &[u8]) -> std::io::Result<Self> {
                 if buf.len() < size_of::<$type>() {
@@ -75,12 +81,7 @@ impl U256 {
 
     /// Convert to little endian bytes
     pub fn to_le_bytes(self) -> [u8; 32] {
-        let mut buf: Vec<u8> = Vec::with_capacity(size_of::<Self>());
-        self.to_little_endian(buf.borrow_mut());
-
-        let mut bytes: [u8; 32] = [0u8; 32];
-        bytes.copy_from_slice(buf.as_slice());
-        bytes
+        self.to_little_endian()
     }
 }
 
@@ -120,12 +121,7 @@ impl U192 {
 
     /// Convert to little endian bytes
     pub fn to_le_bytes(self) -> [u8; 24] {
-        let mut buf: Vec<u8> = Vec::with_capacity(size_of::<Self>());
-        self.to_little_endian(buf.borrow_mut());
-
-        let mut bytes: [u8; 24] = [0u8; 24];
-        bytes.copy_from_slice(buf.as_slice());
-        bytes
+        self.to_little_endian()
     }
 }
 

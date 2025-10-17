@@ -2,11 +2,10 @@
 
 use crate::{bn::U192, math::FeeCalculator};
 use num_traits::ToPrimitive;
-use stable_swap_client::{
-    fees::Fees,
-    solana_program::{clock::Clock, program_error::ProgramError, sysvar::Sysvar},
-    state::SwapInfo,
-};
+use solana_clock::Clock;
+use solana_program_error::ProgramError;
+use solana_sysvar::Sysvar;
+use stable_swap_client::{fees::Fees, state::SwapInfo};
 
 /// Number of coins in a swap.
 /// The Saber StableSwap only supports 2 tokens.

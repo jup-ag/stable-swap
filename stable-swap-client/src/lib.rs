@@ -9,9 +9,5 @@ pub mod fees;
 pub mod instruction;
 pub mod state;
 
-// Export current solana-program types for downstream users who may also be
-// building with a different solana-program version
-pub use solana_program;
-
 // The library uses this to verify the keys
-solana_program::declare_id!("SSwpkEEcbUqx4vtoEByFjSkhKdCT862DNVb52nZg1UZ");
+solana_pubkey::declare_id!("SSwpkEEcbUqx4vtoEByFjSkhKdCT862DNVb52nZg1UZ");
