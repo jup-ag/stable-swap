@@ -845,8 +845,8 @@ mod tests {
         instruction::{deposit, swap, withdraw, withdraw_one},
         processor::test_utils::*,
     };
+    use solana_account::Account;
     use solana_program::program_error::ProgramError;
-    use solana_sdk::account::Account;
     use spl_token::{
         error::TokenError,
         instruction::{set_authority, AuthorityType},

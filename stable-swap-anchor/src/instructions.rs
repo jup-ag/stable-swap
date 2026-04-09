@@ -36,25 +36,7 @@ pub fn initialize<'a, 'b, 'c, 'info>(
         amp_factor,
         fees,
     )?;
-    solana_program::program::invoke_signed(
-        &ix,
-        &[
-            ctx.program,
-            ctx.accounts.swap,
-            ctx.accounts.swap_authority,
-            ctx.accounts.admin,
-            ctx.accounts.token_a.fees,
-            ctx.accounts.token_b.fees,
-            ctx.accounts.token_a.mint,
-            ctx.accounts.token_a.reserve,
-            ctx.accounts.token_b.mint,
-            ctx.accounts.token_b.reserve,
-            ctx.accounts.pool_mint,
-            ctx.accounts.output_lp,
-            ctx.accounts.token_program,
-        ],
-        ctx.signer_seeds,
-    )?;
+    solana_program::program::invoke_signed(&ix, &ctx.to_account_infos(), ctx.signer_seeds)?;
     Ok(())
 }
 
@@ -89,24 +71,7 @@ pub fn deposit<'a, 'b, 'c, 'info>(
         token_b_amount,
         min_mint_amount,
     )?;
-    solana_program::program::invoke_signed(
-        &ix,
-        &[
-            ctx.program,
-            ctx.accounts.user.token_program,
-            ctx.accounts.user.swap,
-            ctx.accounts.user.swap_authority,
-            ctx.accounts.user.user_authority,
-            // deposit
-            ctx.accounts.input_a.user,
-            ctx.accounts.input_b.user,
-            ctx.accounts.input_a.reserve,
-            ctx.accounts.input_b.reserve,
-            ctx.accounts.pool_mint,
-            ctx.accounts.output_lp,
-        ],
-        ctx.signer_seeds,
-    )?;
+    solana_program::program::invoke_signed(&ix, &ctx.to_account_infos(), ctx.signer_seeds)?;
     Ok(())
 }
 
@@ -136,23 +101,7 @@ pub fn swap<'a, 'b, 'c, 'info>(
         amount_in,
         minimum_amount_out,
     )?;
-    solana_program::program::invoke_signed(
-        &ix,
-        &[
-            ctx.program,
-            ctx.accounts.user.token_program,
-            ctx.accounts.user.swap,
-            ctx.accounts.user.swap_authority,
-            ctx.accounts.user.user_authority,
-            // swap
-            ctx.accounts.input.user,
-            ctx.accounts.input.reserve,
-            ctx.accounts.output.user_token.reserve,
-            ctx.accounts.output.user_token.user,
-            ctx.accounts.output.fees,
-        ],
-        ctx.signer_seeds,
-    )?;
+    solana_program::program::invoke_signed(&ix, &ctx.to_account_infos(), ctx.signer_seeds)?;
     Ok(())
 }
 
@@ -183,24 +132,7 @@ pub fn withdraw_one<'a, 'b, 'c, 'info>(
         pool_token_amount,
         minimum_token_amount,
     )?;
-    solana_program::program::invoke_signed(
-        &ix,
-        &[
-            ctx.program,
-            ctx.accounts.user.token_program,
-            ctx.accounts.user.swap,
-            ctx.accounts.user.swap_authority,
-            ctx.accounts.user.user_authority,
-            // withdraw_one
-            ctx.accounts.pool_mint,
-            ctx.accounts.input_lp,
-            ctx.accounts.output.user_token.reserve,
-            ctx.accounts.quote_reserves,
-            ctx.accounts.output.user_token.user,
-            ctx.accounts.output.fees,
-        ],
-        ctx.signer_seeds,
-    )?;
+    solana_program::program::invoke_signed(&ix, &ctx.to_account_infos(), ctx.signer_seeds)?;
     Ok(())
 }
 

@@ -39,8 +39,8 @@ impl Processor {
 mod tests {
     use super::*;
     use crate::processor::test_utils::*;
+    use solana_account::Account;
     use solana_program::program_error::ProgramError;
-    use solana_sdk::account::Account;
     use spl_token::instruction::mint_to;
 
     #[test]

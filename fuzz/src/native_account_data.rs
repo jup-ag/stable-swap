@@ -1,4 +1,4 @@
-use solana_program::{account_info::AccountInfo, clock::Epoch, pubkey::Pubkey};
+use solana_program::{account_info::AccountInfo, pubkey::Pubkey};
 
 #[derive(Clone)]
 pub struct NativeAccountData {
@@ -40,7 +40,7 @@ impl NativeAccountData {
         }
     }
 
-    pub fn as_account_info(&mut self) -> AccountInfo {
+    pub fn as_account_info(&mut self) -> AccountInfo<'_> {
         AccountInfo::new(
             &self.key,
             self.is_signer,
@@ -49,7 +49,6 @@ impl NativeAccountData {
             &mut self.data[..],
             &self.program_id,
             false,
-            Epoch::default(),
         )
     }
 }

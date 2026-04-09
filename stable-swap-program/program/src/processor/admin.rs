@@ -265,7 +265,6 @@ fn set_new_fees(token_swap: &mut SwapInfo, new_fees: &Fees) -> ProgramResult {
 mod tests {
     use super::*;
     use crate::{curve::ZERO_TS, processor::test_utils::*};
-    use solana_program::clock::Epoch;
     use solana_program::program_error::ProgramError;
 
     const DEFAULT_TOKEN_A_AMOUNT: u64 = 1_000_000_000;
@@ -286,7 +285,6 @@ mod tests {
             &mut admin_account_data,
             &admin_owner,
             false,
-            Epoch::default(),
         );
 
         // Correct admin

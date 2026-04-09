@@ -2,6 +2,7 @@
 #![allow(clippy::too_many_arguments)]
 
 use crate::{curve::ZERO_TS, fees::Fees, instruction::*, processor::Processor, state::SwapInfo};
+use solana_account::{create_account_for_test, create_is_signer_account_infos, Account};
 use solana_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, instruction::Instruction,
     program_error::ProgramError,
@@ -9,7 +10,6 @@ use solana_program::{
 use solana_program::{
     clock::Clock, msg, program_pack::Pack, program_stubs, pubkey::Pubkey, rent::Rent,
 };
-use solana_sdk::account::{create_account_for_test, create_is_signer_account_infos, Account};
 use spl_token::{
     instruction::{initialize_account, initialize_mint, mint_to},
     state::{Account as SplAccount, Mint as SplMint},
@@ -564,10 +564,9 @@ struct TestSyscallStubs {
 }
 impl program_stubs::SyscallStubs for TestSyscallStubs {
     fn sol_get_clock_sysvar(&self, var_addr: *mut u8) -> u64 {
-        let clock: Option<i64> = self.unix_timestamp;
         unsafe {
             *(var_addr as *mut _ as *mut Clock) = Clock {
-                unix_timestamp: clock.unwrap(),
+                unix_timestamp: self.unix_timestamp.unwrap_or_default(),
                 ..Clock::default()
             };
         }

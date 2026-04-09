@@ -5,9 +5,8 @@ use crate::native_processor::*;
 use crate::native_token;
 
 use arbitrary::Arbitrary;
-use solana_program::{
-    bpf_loader, entrypoint::ProgramResult, program_pack::Pack, pubkey::Pubkey, system_program,
-};
+use solana_program::{bpf_loader, entrypoint::ProgramResult, program_pack::Pack, pubkey::Pubkey};
+use solana_system_interface::program as system_program;
 use stable_swap::{fees::Fees, instruction::*, state::SwapInfo};
 /// Helper enum to tell which token for WithdrawOne.
 #[derive(Arbitrary, Clone, Debug, PartialEq)]

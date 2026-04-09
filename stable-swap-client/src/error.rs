@@ -1,11 +1,9 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{
-    decode_error::DecodeError,
-    msg,
-    program_error::{PrintProgramError, ProgramError},
-};
+use solana_decode_error::DecodeError;
+use solana_msg::msg;
+use solana_program_error::ProgramError;
 use thiserror::Error;
 
 /// Errors that may be returned by the StableSwap program.
@@ -112,60 +110,32 @@ impl<T> DecodeError<T> for SwapError {
     }
 }
 
-impl PrintProgramError for SwapError {
-    fn print<E>(&self)
-    where
-        E: 'static
-            + std::error::Error
-            + DecodeError<E>
-            + PrintProgramError
-            + num_traits::FromPrimitive,
-    {
+impl SwapError {
+    /// Logs a human-readable description of the error via the Solana logger.
+    pub fn log(&self) {
         match self {
             SwapError::AlreadyInUse => msg!("Error: Swap account already in use"),
-            SwapError::InvalidAdmin => {
-                msg!("Error: Address of the admin fee account is incorrect")
-            }
-            SwapError::InvalidOwner => {
-                msg!("Error: The input account owner is not the program address")
-            }
-            SwapError::InvalidOutputOwner => {
-                msg!("Error: Output pool account owner cannot be the program address")
-            }
-            SwapError::InvalidProgramAddress => {
-                msg!("Error: Invalid program address generated from nonce and key")
-            }
-            SwapError::ExpectedMint => {
-                msg!("Error: Deserialized account is not an SPL Token mint")
-            }
-            SwapError::ExpectedAccount => {
-                msg!("Error: Deserialized account is not an SPL Token account")
-            }
+            SwapError::InvalidAdmin => msg!("Error: Address of the admin fee account is incorrect"),
+            SwapError::InvalidOwner => msg!("Error: The input account owner is not the program address"),
+            SwapError::InvalidOutputOwner => msg!("Error: Output pool account owner cannot be the program address"),
+            SwapError::InvalidProgramAddress => msg!("Error: Invalid program address generated from nonce and key"),
+            SwapError::ExpectedMint => msg!("Error: Deserialized account is not an SPL Token mint"),
+            SwapError::ExpectedAccount => msg!("Error: Deserialized account is not an SPL Token account"),
             SwapError::EmptySupply => msg!("Error: Input token account empty"),
             SwapError::EmptyPool => msg!("Error: Pool token supply is 0"),
             SwapError::InvalidSupply => msg!("Error: Pool token mint has a non-zero supply"),
             SwapError::RepeatedMint => msg!("Error: Swap input token accounts have the same mint"),
             SwapError::InvalidDelegate => msg!("Error: Token account has a delegate"),
             SwapError::InvalidInput => msg!("Error: InvalidInput"),
-            SwapError::IncorrectSwapAccount => {
-                msg!("Error: Address of the provided swap token account is incorrect")
-            }
-            SwapError::IncorrectMint => {
-                msg!("Error: Address of the provided token mint is incorrect")
-            }
+            SwapError::IncorrectSwapAccount => msg!("Error: Address of the provided swap token account is incorrect"),
+            SwapError::IncorrectMint => msg!("Error: Address of the provided token mint is incorrect"),
             SwapError::CalculationFailure => msg!("Error: CalculationFailure"),
             SwapError::InvalidInstruction => msg!("Error: InvalidInstruction"),
-            SwapError::ExceededSlippage => {
-                msg!("Error: Swap instruction exceeds desired slippage limit")
-            }
+            SwapError::ExceededSlippage => msg!("Error: Swap instruction exceeds desired slippage limit"),
             SwapError::InvalidCloseAuthority => msg!("Error: Token account has a close authority"),
-            SwapError::InvalidFreezeAuthority => {
-                msg!("Error: Pool token mint has a freeze authority")
-            }
+            SwapError::InvalidFreezeAuthority => msg!("Error: Pool token mint has a freeze authority"),
             SwapError::ConversionFailure => msg!("Error: Conversion to or from u64 failed"),
-            SwapError::Unauthorized => {
-                msg!("Error: Account is not authorized to execute this instruction")
-            }
+            SwapError::Unauthorized => msg!("Error: Account is not authorized to execute this instruction"),
             SwapError::IsPaused => msg!("Error: Swap pool is paused"),
             SwapError::RampLocked => msg!("Error: Ramp is locked in this time period"),
             SwapError::InsufficientRampTime => msg!("Error: Insufficient ramp time"),

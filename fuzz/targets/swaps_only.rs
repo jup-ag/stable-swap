@@ -9,7 +9,7 @@ use fuzz::{
 use lazy_static::lazy_static;
 use libfuzzer_sys::fuzz_target;
 use rand::Rng;
-use solana_program::system_program;
+use solana_system_interface::program as system_program;
 use spl_token::error::TokenError;
 use stable_swap::{
     curve::{MAX_AMP, MIN_AMP},
@@ -47,7 +47,7 @@ lazy_static! {
         .unwrap_or(0);
 }
 
-fuzz_target!(|argv: Vec<SwapArgs>| { run_swaps(argv) });
+fuzz_target!(|argv: Vec<SwapArgs>| run_swaps(argv));
 
 fn run_swaps(argv: Vec<SwapArgs>) {
     let mut rng = rand::thread_rng();
