@@ -15,7 +15,7 @@ no-entrypoint = []
 fuzz = ["stable-swap-client/fuzz"]
 
 [dependencies]
-solana-program = "3"
+solana-program = "4"
 spl-token = { version = ">=5", features = ["no-entrypoint"] }
 stable-swap-client = { path = "../../stable-swap-client", version = "^1" }
 stable-swap-math = { path = "../../stable-swap-math", version = "^1" }

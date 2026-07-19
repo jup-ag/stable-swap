@@ -21,7 +21,7 @@ chrono = "0.4"
 lazy_static = "1.4.0"
 libfuzzer-sys = "0.4.4"
 rand = "0.8.4"
-solana-program = "3"
+solana-program = "4"
 solana-system-interface = "2"
 spl-token = { version = ">=5", features = ["no-entrypoint"] }
 stable-swap = { path = "../stable-swap-program/program", features = [
